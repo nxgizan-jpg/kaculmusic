@@ -1,56 +1,35 @@
-# Kaculmusic
+# Kaculmusic — YouTube Edition
 
-Aplikasi web pemutar musik dengan UI silver-black yang terang, login Google melalui Firebase Authentication, daftar lagu demo, favorit sementara, dan kontrol pemutar.
+Music discovery web app with YouTube search, thumbnail cover art, favorites, custom playlists, and official YouTube embedded playback. Silver-black UI for mobile and desktop.
 
-## Struktur file
+## Fitur
+- Pencarian judul lagu/artis di YouTube.
+- Cover tiap hasil diambil dari thumbnail YouTube.
+- Favorit dan playlist tersimpan di browser (localStorage).
+- Pemutar YouTube resmi dengan opsi tampilkan/kecilkan video.
+- `settings.js` punya komentar untuk pengaturan yang mudah diedit.
+- API key disimpan server-side pada `api/search.js`, bukan di frontend.
 
-- `index.html` — struktur halaman login dan pemutar.
-- `style.css` — seluruh gaya responsif.
-- `app.js` — login Google, status auth, render daftar lagu, dan player.
-- `settings.js` — pengaturan yang mudah diganti, lengkap dengan komentar.
-- `media/` — gambar login, avatar, dan cover contoh; ganti gambar di folder ini.
-- `api/songs.js` — backend Vercel untuk integrasi API lagu tanpa membocorkan API key.
+## Batasan penting
+YouTube Data API memberikan metadata dan thumbnail, bukan URL stream atau file MP3/MP4 langsung. Project ini tidak mengekstrak/ripping audio atau video. Playback memakai pemutar resmi YouTube; memilih lagu hanya menyiapkan video, dan tombol “Tampilkan video” memulai pemutaran. Video tidak diputar secara tersembunyi. Untuk file MP3/MP4 milikmu sendiri atau berlisensi, web bisa dikembangkan agar memutar URL media yang sah.
 
 ## Jalankan lokal
-
-Karena aplikasi memakai ES Modules, jangan buka `index.html` langsung dengan `file://`.
-
 1. Install Node.js.
-2. Buka terminal di folder proyek.
-3. Jalankan `npm install`.
-4. Jalankan `npm run dev`.
-5. Buka alamat lokal yang ditampilkan Vercel CLI.
+2. Jalankan `npm install`.
+3. Salin `.env.example` menjadi `.env.local`, isi `YOUTUBE_API_KEY` dengan API key milikmu.
+4. Jalankan `npm run dev`, lalu buka URL lokal yang diberikan Vercel CLI. Jangan buka HTML langsung dengan `file://`.
 
-Login Firebase membutuhkan koneksi internet.
+## Aktifkan API
+Di Google Cloud Console, aktifkan YouTube Data API v3 dan batasi API key agar hanya dapat menggunakan API tersebut. Untuk aplikasi ini, masukkan key di `.env.local` (lokal) atau Vercel → Project Settings → Environment Variables dengan nama `YOUTUBE_API_KEY`.
 
-## Pengaturan Firebase Google Login
-
-1. Buka Firebase Console → Authentication → Sign-in method.
-2. Aktifkan **Google**.
-3. Buka Authentication → Settings → Authorized domains.
-4. Tambahkan domain lokal yang digunakan dan domain deploy Vercel.
-5. Konfigurasi web Firebase sudah dimasukkan ke `settings.js`. Firebase web config memang dipakai oleh browser; atur pembatasan dan aturan keamanan di Firebase Console. Jangan pernah menaruh service-account private key di frontend.
-
-## API lagu dan keamanan
-
-API key lagu tidak dimasukkan ke `settings.js`, `app.js`, atau HTML. Tambahkan key melalui Vercel → Project → Settings → Environment Variables dengan nama `EPIDEMIC_API_KEY`. Untuk lokal, salin `.env.example` menjadi `.env.local` dan isi key asli.
-
-`api/songs.js` adalah kerangka backend aman, bukan integrasi API provider yang sudah selesai. Endpoint resmi, metode autentikasi, dan pemetaan respons harus disesuaikan dengan dokumentasi resmi penyedia API yang kamu gunakan. Jangan menebak endpoint. Setelah backend mengembalikan `{ "songs": [...] }`, frontend akan memakai data tersebut. Setiap item lagu sebaiknya berbentuk:
-`{ "id": "id-unik", "title": "Judul", "artist": "Artis", "album": "Album", "cover": "URL-gambar", "audio": "URL-audio" }`
-
-Gunakan hanya audio/gambar yang kamu punya hak untuk diputar atau yang memang disediakan sesuai lisensi. URL SoundHelix di `settings.js` hanyalah audio demo untuk menguji player, bukan katalog lagu Epidemic Sound.
-
-## Deploy ke Vercel
-
-1. Upload folder ini ke repository Git.
-2. Import repository ke Vercel.
-3. Tambahkan `EPIDEMIC_API_KEY` di Environment Variables (jangan tulis nilai key di source code).
-4. Deploy, lalu masukkan domain deploy ke Firebase Authorized domains.
-5. Lengkapi `api/songs.js` dengan endpoint resmi provider dan deploy ulang.
+## Deploy Vercel
+1. Upload project ke Git dan import ke Vercel.
+2. Tambahkan `YOUTUBE_API_KEY` di Environment Variables.
+3. Deploy. Tes endpoint `/api/search?q=official%20audio`.
+4. Jangan commit file `.env.local` atau menaruh key asli di `settings.js`, `app.js`, atau HTML.
 
 ## Kredit
-
-- Developer: ByannZ
-- Saluran Official: https://whatsapp.com/channel/0029VbAX53w4NVigH0UJZt0q
-- Instagram Owner: https://www.instagram.com/yanzftl?fqnt=MXl6d25uOWw5eG9s
-- YouTube Owner: https://youtube.com/@nxgizan6437?si=EbN-9rOahGBv16uS
+Developer: ByannZ
+Saluran Official: https://whatsapp.com/channel/0029VbAX53w4NVigH0UJZt0q
+Instagram Owner: https://www.instagram.com/yanzftl?fqnt=MXl6d25uOWw5eG9s
+YouTube Owner: https://youtube.com/@nxgizan6437?si=EbN-9rOahGBv16uS

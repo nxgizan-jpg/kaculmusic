@@ -1,0 +1,1 @@
+{"name":"kaculmusic-youtube","version":"2.0.0","private":true,"type":"module","scripts":{"dev":"vercel dev"},"devDependencies":{"vercel":"^39.1.0"}}
